@@ -1,0 +1,22 @@
+
+# Ignore MRI dataset
+dataset/
+data/
+
+# Ignore large medical imaging files
+*.nii
+*.nii.gz
+*.mha
+*.mhd
+*.nrrd
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore virtual environment
+.venv/
+venv/
+
+# Ignore local configuration
+.env

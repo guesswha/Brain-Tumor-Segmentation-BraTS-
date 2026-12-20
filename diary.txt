@@ -1,0 +1,4 @@
+*phase 1: 12/2026
+check Voxel spacing, Image orientation and Segmentation regions
+check alignment
+*-*preparation for phase 2:
