@@ -1,0 +1,12 @@
+{
+    "dataset": "BraTS2021",
+    "random_seed": 42,
+    "split_method": "patient_level",
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "total_patients": 1251,
+    "train_patients": 875,
+    "validation_patients": 187,
+    "test_patients": 189
+}
