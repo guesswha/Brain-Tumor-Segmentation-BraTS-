@@ -1,5 +1,6 @@
 from pathlib import Path
 
+#use your own path
 DATA_DIR = Path(r"E:\Methodology\project 2\code\dataset\BraTS2021_Training_Data")
 
 modalities = [
