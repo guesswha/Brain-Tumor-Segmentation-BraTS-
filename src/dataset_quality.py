@@ -4,6 +4,7 @@ import nibabel as nib
 import numpy as np
 from collections import Counter
 
+#use your own path
 DATA_DIR = Path(
     r"E:\Methodology\project 2\code\dataset\BraTS2021_Training_Data"
 )

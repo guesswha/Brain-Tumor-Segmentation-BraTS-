@@ -3,6 +3,7 @@ from pathlib import Path
 import nibabel as nib
 import numpy as np
 
+#use your own path
 patient = Path(
     r"E:\Methodology\project 2\code\dataset\BraTS2021_Training_Data\BraTS2021_00000"
 )

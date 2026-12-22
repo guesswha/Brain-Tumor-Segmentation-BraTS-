@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 import numpy as np
 
+#use your own path
 seg = nib.load(
     r"E:\Methodology\project 2\code\dataset\BraTS2021_Training_Data\BraTS2021_00000\BraTS2021_00000_seg.nii.gz"
 )
