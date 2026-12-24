@@ -1,0 +1,2 @@
+with open("diary.txt", "a", encoding="utf-8") as f:
+    f.write("\nintensity normalization")
