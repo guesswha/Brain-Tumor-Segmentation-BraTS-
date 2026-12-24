@@ -8,7 +8,7 @@ from pathlib import Path
 RANDOM_SEED = 42
 NUM_PARTS = 5
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
+ROOT_DIR = Path(__file__).resolve().parents[3]
 DATASET_DIR = ROOT_DIR / "dataset"
 
 SPLITS = ["train", "validation", "test"]
