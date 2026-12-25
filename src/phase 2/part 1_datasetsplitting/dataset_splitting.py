@@ -11,7 +11,7 @@ TRAIN_RATIO = 0.70
 VAL_RATIO = 0.15
 TEST_RATIO = 0.15
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
+ROOT_DIR = Path(__file__).resolve().parents[3]
 
 DATASET_DIR = ROOT_DIR / "dataset"
 INPUT_FILE = ROOT_DIR / "dataset_sim.txt"
