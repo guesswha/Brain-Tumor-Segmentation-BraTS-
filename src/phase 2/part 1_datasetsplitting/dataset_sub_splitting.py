@@ -1,5 +1,7 @@
 
+import random
 import json
+import shutil
 from pathlib import Path
 
 # ==========================================
@@ -9,6 +11,7 @@ from pathlib import Path
 RANDOM_SEED = 42
 NUM_PARTS = 5
 
+# File nằm trong code/src/phase 2/part 1_datasetsplitting
 ROOT_DIR = Path(__file__).resolve().parents[3]
 
 DATASET_DIR = ROOT_DIR / "dataset"
@@ -18,167 +21,340 @@ SPLITS = ["train", "validation", "test"]
 
 
 # ==========================================
-# 2. READ PATIENT IDS
+# 2. SPLIT PATIENTS
 # ==========================================
 
-def get_patient_ids(part_dir):
-    """
-    Read patient IDs from existing patient folders.
-    """
+def split_patients(patient_ids, num_parts, seed):
 
-    if not part_dir.exists():
+    patient_ids = sorted(patient_ids)
+
+    rng = random.Random(seed)
+    rng.shuffle(patient_ids)
+
+    parts = [[] for _ in range(num_parts)]
+
+    for i, patient_id in enumerate(patient_ids):
+        parts[i % num_parts].append(patient_id)
+
+    return parts
+
+
+# ==========================================
+# 3. READ TXT FILE
+# ==========================================
+
+def read_patient_ids(txt_path):
+
+    if not txt_path.exists():
         raise FileNotFoundError(
-            f"Directory not found: {part_dir}"
+            f"TXT file not found: {txt_path}"
         )
 
-    patient_ids = sorted(
-        folder.name
-        for folder in part_dir.iterdir()
-        if folder.is_dir()
-    )
+    with open(txt_path, "r", encoding="utf-8") as f:
+        patient_ids = [
+            line.strip()
+            for line in f
+            if line.strip()
+        ]
+
+    if len(patient_ids) != len(set(patient_ids)):
+        raise ValueError(
+            f"Duplicate patient IDs found in {txt_path.name}"
+        )
 
     return patient_ids
 
 
 # ==========================================
-# 3. CREATE SUB-SPLIT STRUCTURE
+# 4. PROCESS DATASET FOLDERS
 # ==========================================
 
-def create_sub_splits():
+def process_dataset_folder(split_name):
 
-    summary = {}
+    print(f"\nProcessing dataset/{split_name}...")
 
-    for split_name in SPLITS:
+    split_dir = DATASET_DIR / split_name
 
-        print(f"\nProcessing {split_name}...")
-
-        source_split = DATASET_DIR / split_name
-        output_split = SPLITTING_DIR / split_name
-
-        split_ids = []
-        summary[split_name] = {}
-
-        for i in range(1, NUM_PARTS + 1):
-
-            part_name = f"part_{i}"
-
-            # Source directory
-            source_part = source_split / part_name
-
-            # Read existing patient IDs
-            patient_ids = get_patient_ids(source_part)
-
-            # Output directory
-            output_part = output_split / part_name
-            output_part.mkdir(
-                parents=True,
-                exist_ok=True
-            )
-
-            # Save patient IDs
-            output_file = output_part / "patient_ids.txt"
-
-            with open(
-                output_file,
-                "w",
-                encoding="utf-8"
-            ) as f:
-
-                f.write("\n".join(patient_ids))
-
-                if patient_ids:
-                    f.write("\n")
-
-            split_ids.extend(patient_ids)
-
-            summary[split_name][part_name] = {
-                "num_patients": len(patient_ids),
-                "patient_ids": patient_ids
-            }
-
-            print(
-                f"  {part_name}: "
-                f"{len(patient_ids)} patients"
-            )
-
-        # Check duplicate IDs within each split
-        if len(split_ids) != len(set(split_ids)):
-            raise ValueError(
-                f"Duplicate patient IDs in {split_name}"
-            )
-
-        print(
-            f"Total {split_name}: {len(split_ids)} patients"
+    if not split_dir.exists():
+        raise FileNotFoundError(
+            f"Dataset directory not found: {split_dir}"
         )
 
-    # ==========================================
-    # 4. CHECK CROSS-SPLIT LEAKAGE
-    # ==========================================
+    existing_parts = [
+        split_dir / f"part_{i}"
+        for i in range(1, NUM_PARTS + 1)
+    ]
 
-    all_ids = {}
+    existing_count = sum(p.exists() for p in existing_parts)
+
+    # --------------------------------------
+    # CASE 1: PART FOLDERS ALREADY EXIST
+    # --------------------------------------
+
+    if existing_count > 0:
+
+        if existing_count != NUM_PARTS:
+            raise RuntimeError(
+                f"Incomplete part folders in {split_name}. "
+                "Please check the dataset manually."
+            )
+
+        parts = []
+
+        for part_dir in existing_parts:
+
+            if not part_dir.is_dir():
+                raise NotADirectoryError(part_dir)
+
+            patient_ids = sorted([
+                p.name
+                for p in part_dir.iterdir()
+                if p.is_dir()
+            ])
+
+            parts.append(patient_ids)
+
+        # Check whether patient folders remain outside parts
+        remaining_patients = [
+            p.name
+            for p in split_dir.iterdir()
+            if p.is_dir() and p not in existing_parts
+        ]
+
+        if remaining_patients:
+            raise RuntimeError(
+                f"Unsorted patient folders remain in {split_name}. "
+                "Please check the dataset manually."
+            )
+
+        print("Existing part folders detected.")
+        print("Keeping the current patient assignments.")
+
+    # --------------------------------------
+    # CASE 2: ORIGINAL FOLDERS
+    # --------------------------------------
+
+    else:
+
+        patient_dirs = sorted([
+            p
+            for p in split_dir.iterdir()
+            if p.is_dir()
+        ])
+
+        patient_ids = [p.name for p in patient_dirs]
+
+        if not patient_ids:
+            raise ValueError(
+                f"No patient folders found in {split_name}"
+            )
+
+        # Split patients
+        parts = split_patients(
+            patient_ids,
+            NUM_PARTS,
+            RANDOM_SEED
+        )
+
+        # Create part folders and move patients
+        for i, part_ids in enumerate(parts, start=1):
+
+            part_dir = split_dir / f"part_{i}"
+            part_dir.mkdir(parents=True, exist_ok=True)
+
+            for patient_id in part_ids:
+
+                source = split_dir / patient_id
+                destination = part_dir / patient_id
+
+                shutil.move(
+                    str(source),
+                    str(destination)
+                )
+
+            print(
+                f"{split_name}/part_{i}: "
+                f"{len(part_ids)} patients"
+            )
+
+    return parts
+
+
+# ==========================================
+# 5. SPLIT TXT FILES
+# ==========================================
+
+def process_txt_files(split_name, folder_parts):
+
+    print(f"\nProcessing {split_name}.txt...")
+
+    source_txt = SPLITTING_DIR / f"{split_name}.txt"
+
+    patient_ids = read_patient_ids(source_txt)
+
+    # All patient IDs from dataset folders
+    folder_patient_ids = {
+        patient_id
+        for part in folder_parts
+        for patient_id in part
+    }
+
+    # Check whether TXT and dataset contain
+    # exactly the same patients
+
+    if set(patient_ids) != folder_patient_ids:
+
+        missing_in_txt = folder_patient_ids - set(patient_ids)
+        missing_in_dataset = set(patient_ids) - folder_patient_ids
+
+        raise ValueError(
+            f"Patient ID mismatch in {split_name}:\n"
+            f"Missing in TXT: {missing_in_txt}\n"
+            f"Missing in dataset: {missing_in_dataset}"
+        )
+
+    # Create a mapping from patient ID to part
+    patient_to_part = {}
+
+    for i, part_ids in enumerate(folder_parts, start=1):
+
+        for patient_id in part_ids:
+            patient_to_part[patient_id] = i
+
+    # Group TXT IDs according to dataset folders
+    txt_parts = [
+        []
+        for _ in range(NUM_PARTS)
+    ]
+
+    for patient_id in patient_ids:
+
+        part_index = patient_to_part[patient_id] - 1
+
+        txt_parts[part_index].append(patient_id)
+
+    # Create split-specific output folder
+    output_dir = SPLITTING_DIR / split_name
+
+    output_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    # Save five TXT files
+    for i, part_ids in enumerate(txt_parts, start=1):
+
+        # Sort patient IDs alphabetically
+        part_ids = sorted(part_ids)
+
+        output_txt = (
+            output_dir /
+            f"{split_name}_part_{i}.txt"
+        )
+
+        with open(
+            output_txt,
+            "w",
+            encoding="utf-8"
+        ) as f:
+
+            if part_ids:
+                f.write("\n".join(part_ids) + "\n")
+
+        print(
+            f"{output_txt.name}: "
+            f"{len(part_ids)} patients"
+        )
+
+    return txt_parts
+
+
+# ==========================================
+# 6. MAIN PROCESSING
+# ==========================================
+
+def main():
+
+    print("=" * 50)
+    print("DATASET SUB-SPLITTING")
+    print("=" * 50)
+
+    SPLITTING_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    all_config = {}
 
     for split_name in SPLITS:
 
-        ids = []
+        # Step 1: Split or read existing folders
+        folder_parts = process_dataset_folder(
+            split_name
+        )
 
-        for part_name in summary[split_name]:
+        # Step 2: Split corresponding TXT file
+        txt_parts = process_txt_files(
+            split_name,
+            folder_parts
+        )
 
-            ids.extend(
-                summary[split_name][part_name]["patient_ids"]
+        # Step 3: Verify folder and TXT consistency
+        for i in range(NUM_PARTS):
+
+            assert set(folder_parts[i]) == set(txt_parts[i]), (
+                f"Verification failed: "
+                f"{split_name}/part_{i + 1}"
             )
 
-        all_ids[split_name] = set(ids)
+        # Step 4: Save configuration
+        all_config[split_name] = {
+            f"part_{i}": part_ids
+            for i, part_ids in enumerate(folder_parts, start=1)
+        }
 
-    for i in range(len(SPLITS)):
+    # ======================================
+    # 7. SAVE CONFIGURATION
+    # ======================================
 
-        for j in range(i + 1, len(SPLITS)):
-
-            split_a = SPLITS[i]
-            split_b = SPLITS[j]
-
-            overlap = (
-                all_ids[split_a] & all_ids[split_b]
-            )
-
-            if overlap:
-                raise ValueError(
-                    f"Data leakage between {split_a} "
-                    f"and {split_b}: {overlap}"
-                )
-
-    # ==========================================
-    # 5. SAVE CONFIGURATION
-    # ==========================================
-
-    config = {
-        "dataset": "BraTS2021",
-        "random_seed": RANDOM_SEED,
-        "num_parts": NUM_PARTS,
-        "splits": summary
-    }
-
-    config_file = SPLITTING_DIR / "sub_split_config.json"
+    output_json = SPLITTING_DIR / "sub_split_config.json"
 
     with open(
-        config_file,
+        output_json,
         "w",
         encoding="utf-8"
     ) as f:
 
         json.dump(
-            config,
+            all_config,
             f,
-            indent=4,
-            ensure_ascii=False
+            indent=4
         )
 
-    print("\nSub-splitting completed!")
-    print(f"Configuration saved: {config_file}")
+    # ======================================
+    # 8. FINAL SUMMARY
+    # ======================================
 
+    print("\n" + "=" * 50)
+    print("DATASET SUB-SPLITTING COMPLETED!")
+    print("=" * 50)
 
-# ==========================================
-# 6. MAIN
-# ==========================================
+    for split_name in SPLITS:
+
+        print(f"\n{split_name.upper()}")
+
+        for i in range(1, NUM_PARTS + 1):
+
+            count = len(
+                all_config[split_name][f"part_{i}"]
+            )
+
+            print(
+                f"Part {i}: {count} patients"
+            )
+
+    print("\nAll datasets and TXT files verified successfully!")
+
 
 if __name__ == "__main__":
-    create_sub_splits()
+    main()
