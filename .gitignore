@@ -11,6 +11,7 @@ unet 2d/
 *.mha
 *.mhd
 *.nrrd
+*.zip
 
 # Ignore Python cache
 __pycache__/

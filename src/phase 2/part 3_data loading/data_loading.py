@@ -5,6 +5,7 @@ import torch
 from torch.utils.data import Dataset
 from pathlib import Path
 from torch.utils.data import DataLoader
+from torch.utils.data import ConcatDataset
 
 #read patient list
 def load_patient_ids(split_file):
@@ -244,3 +245,170 @@ def create_dataloaders(
 
     return train_loader, validation_loader, test_loader
 
+
+def create_merged_dataloaders(
+    processed_dir,
+    raw_dir,
+    splits_dir,
+    batch_size=1,
+    num_workers=0,
+    num_parts=5
+):
+    """
+    Merge 5 dataset parts into:
+    - One training dataset
+    - One validation dataset
+    - One test dataset
+    """
+
+    train_datasets = []
+    validation_datasets = []
+    test_datasets = []
+
+    all_train_ids = []
+    all_validation_ids = []
+    all_test_ids = []
+
+    for part_idx in range(1, num_parts + 1):
+
+        part = f"part_{part_idx}"
+
+        # Load patient IDs
+        train_ids = load_patient_ids(
+            Path(splits_dir) / "train"
+            / f"train_{part}.txt"
+        )
+
+        validation_ids = load_patient_ids(
+            Path(splits_dir) / "validation"
+            / f"validation_{part}.txt"
+        )
+
+        test_ids = load_patient_ids(
+            Path(splits_dir) / "test"
+            / f"test_{part}.txt"
+        )
+
+        # Collect IDs for global verification
+        all_train_ids.extend(train_ids)
+        all_validation_ids.extend(validation_ids)
+        all_test_ids.extend(test_ids)
+
+        # Create datasets for this part
+        train_datasets.append(
+            BraTSDataset(
+                "train",
+                part,
+                train_ids,
+                processed_dir,
+                raw_dir
+            )
+        )
+
+        validation_datasets.append(
+            BraTSDataset(
+                "validation",
+                part,
+                validation_ids,
+                processed_dir,
+                raw_dir
+            )
+        )
+
+        test_datasets.append(
+            BraTSDataset(
+                "test",
+                part,
+                test_ids,
+                processed_dir,
+                raw_dir
+            )
+        )
+
+    # =================================
+    # GLOBAL DATA INTEGRITY CHECKS
+    # =================================
+
+    assert len(all_train_ids) == len(set(all_train_ids)), (
+        "Duplicate patient IDs in training parts!"
+    )
+
+    assert len(all_validation_ids) == len(
+        set(all_validation_ids)
+    ), "Duplicate patient IDs in validation parts!"
+
+    assert len(all_test_ids) == len(set(all_test_ids)), (
+        "Duplicate patient IDs in test parts!"
+    )
+
+    train_set = set(all_train_ids)
+    validation_set = set(all_validation_ids)
+    test_set = set(all_test_ids)
+
+    assert not (train_set & validation_set), (
+        "Train-validation leakage detected!"
+    )
+
+    assert not (train_set & test_set), (
+        "Train-test leakage detected!"
+    )
+
+    assert not (validation_set & test_set), (
+        "Validation-test leakage detected!"
+    )
+
+    # =================================
+    # MERGE DATASETS
+    # =================================
+
+    merged_train_dataset = ConcatDataset(
+        train_datasets
+    )
+
+    merged_validation_dataset = ConcatDataset(
+        validation_datasets
+    )
+
+    merged_test_dataset = ConcatDataset(
+        test_datasets
+    )
+
+    # =================================
+    # CREATE DATALOADERS
+    # =================================
+
+    train_loader = DataLoader(
+        merged_train_dataset,
+        batch_size=batch_size,
+        shuffle=True,
+        num_workers=num_workers
+    )
+
+    validation_loader = DataLoader(
+        merged_validation_dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers
+    )
+
+    test_loader = DataLoader(
+        merged_test_dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers
+    )
+
+    print("\n===== MERGED DATASET SUMMARY =====")
+
+    print("Training patients:", len(merged_train_dataset))
+    print("Validation patients:", len(merged_validation_dataset))
+    print("Test patients:", len(merged_test_dataset))
+
+    print("Total patients:",
+          len(merged_train_dataset)
+          + len(merged_validation_dataset)
+          + len(merged_test_dataset))
+
+    print("Data leakage check: PASSED")
+
+    return train_loader, validation_loader, test_loader
