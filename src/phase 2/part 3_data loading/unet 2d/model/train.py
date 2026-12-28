@@ -71,6 +71,7 @@ LEARNING_RATE = 1e-3
 WEIGHT_DECAY = 1e-5
 
 PATIENCE = 7
+EARLY_STOPPING_ENABLED = False
 
 USE_AMP = False
 
@@ -801,7 +802,7 @@ def main():
             print(f"Validation Loss: {validation_loss:.4f} | Validation Dice: {validation_dice:.4f}")
             print(f"Epoch time: {epoch_time:.2f}s")
 
-            if epochs_without_improvement >= PATIENCE:
+            if EARLY_STOPPING_ENABLED and epochs_without_improvement >= PATIENCE:
                 print("EARLY STOPPING ACTIVATED")
                 break
 
