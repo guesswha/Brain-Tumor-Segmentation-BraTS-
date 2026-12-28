@@ -541,7 +541,7 @@ def save_checkpoint(
 
 def load_checkpoint(path, model, optimizer, scaler, device):
     """Load both new checkpoints and the user's earlier checkpoint format."""
-    ckpt = torch.load(path, map_location=device, weights_only=False)
+    ckpt = torch.load(path, map_location="cpu", weights_only=False)
     model.load_state_dict(ckpt["model_state_dict"])
     if "optimizer_state_dict" in ckpt:
         optimizer.load_state_dict(ckpt["optimizer_state_dict"])
@@ -553,8 +553,22 @@ def load_checkpoint(path, model, optimizer, scaler, device):
         np.random.set_state(ckpt["numpy_rng_state"])
     if ckpt.get("torch_rng_state") is not None:
         torch.set_rng_state(ckpt["torch_rng_state"].cpu())
+    # Restore CUDA RNG states safely
     if ckpt.get("cuda_rng_state_all") is not None and torch.cuda.is_available():
-        torch.cuda.set_rng_state_all(ckpt["cuda_rng_state_all"])
+
+        cuda_rng_states = ckpt["cuda_rng_state_all"]
+
+        # Ensure RNG states are stored as CPU ByteTensors
+        cuda_rng_states = [
+            torch.as_tensor(
+                state,
+                dtype=torch.uint8,
+                device="cpu"
+            )
+            for state in cuda_rng_states
+        ]
+
+        torch.cuda.set_rng_state_all(cuda_rng_states)
     completed = int(ckpt.get("epoch", 0))
     best = float(ckpt.get("best_validation_loss", ckpt.get("validation_loss", float("inf"))))
     patience_count = int(ckpt.get("epochs_without_improvement", 0))
