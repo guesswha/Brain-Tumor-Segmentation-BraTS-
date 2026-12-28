@@ -16,90 +16,200 @@ st.set_page_config(
 # CUSTOM CSS
 # ==========================================
 
-# ==========================================
-# CUSTOM CSS
-# ==========================================
-
 st.markdown("""
 <style>
 
-/* Main background */
+/* =====================================
+   BUTTON HOVER EFFECT
+===================================== */
+
+.stButton > button {
+    background-color: #102A56 !important;
+    color: #FFFFFF !important;
+
+    border: 1px solid #38BDF8 !important;
+    border-radius: 10px !important;
+
+    padding: 10px 22px !important;
+
+    font-weight: 600 !important;
+
+    transition: all 0.25s ease-in-out !important;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Mouse hover */
+
+.stButton > button:hover {
+    background-color: #0E7490 !important;
+
+    color: #FFFFFF !important;
+
+    border: 1px solid #38BDF8 !important;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(56,189,248,0.25);
+}
+
+/* Mouse click */
+
+.stButton > button:active {
+    background-color: #164E63 !important;
+
+    transform: translateY(0px);
+
+    box-shadow: none !important;
+}
+
+/* Keyboard focus */
+
+.stButton > button:focus-visible {
+    outline: 2px solid #38BDF8 !important;
+    outline-offset: 3px !important;
+}
+
+/* Disabled button */
+
+.stButton > button:disabled {
+    background-color: #334155 !important;
+    color: #94A3B8 !important;
+    border-color: #475569 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* FORCE DARK NAVY STREAMLIT HEADER */
+
+header[data-testid="stHeader"] {
+    background: #8794AA !important;
+    background-color: #8794AA !important;
+    border-bottom: 1px solid #1E40AF !important;
+}
+
+/* Toolbar */
+header[data-testid="stHeader"] [data-testid="stToolbar"] {
+    background: #102A56 !important;
+}
+
+/* Header buttons */
+header[data-testid="stHeader"] button {
+    color: #FFFFFF !important;
+}
+
+/* Decoration */
+[data-testid="stDecoration"] {
+    background: #102A56 !important;
+}
+
+/* Streamlit Toolbar */
+
+[data-testid="stToolbar"] {
+    background-color: #8fb1ea !important;
+}
+
+/* Header buttons and icons */
+
+header[data-testid="stHeader"] button {
+    color: #FFFFFF !important;
+}
+
+/* Header decoration */
+
+[data-testid="stDecoration"] {
+    background: #8fb1ea !important;
+}
+
 .stApp {
     background-color: #0B1120;
     color: #E2E8F0;
 }
 
-/* General text */
-.stApp p,
-.stApp li,
-.stApp label {
-    color: #CBD5E1;
-}
-
-/* Sidebar */
 [data-testid="stSidebar"] {
     background-color: #111827;
 }
 
 [data-testid="stSidebar"] * {
-    color: #E2E8F0 !important;
-}
-
-/* Sidebar caption */
-[data-testid="stSidebar"] .stCaption {
-    color: #94A3B8 !important;
-}
-
-/* HERO */
-.hero {
-    padding: 32px;
-    border-radius: 16px;
-    background: linear-gradient(
-        120deg,
-        #172554,
-        #164E63
-    );
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    color: #FFFFFF;
-    font-size: 36px;
-    font-weight: 700;
-}
-
-.hero p {
     color: #E2E8F0;
-    font-size: 17px;
-    line-height: 1.7;
 }
 
-/* Section titles */
+h1, h2, h3 {
+    color: #F1F5F9;
+}
+
 .section-title {
-    color: #38BDF8 !important;
+    color: #38BDF8;
     font-size: 23px;
     font-weight: 700;
 }
 
-/* Metric values */
 [data-testid="stMetricValue"] {
-    color: #38BDF8 !important;
+    color: #38BDF8;
 }
 
 [data-testid="stMetricLabel"] {
-    color: #CBD5E1 !important;
+    color: #CBD5E1;
 }
 
-/* Divider */
-hr {
-    border-color: #334155;
+[data-testid="stSidebar"] .stButton > button {
+
+    width: 100%;
+
+    background-color: #172033 !important;
+
+    color: #E2E8F0 !important;
+
+    border: 1px solid #263449 !important;
+
+    border-radius: 10px !important;
+
+    padding: 12px 14px !important;
+
+    font-size: 15px !important;
+
+    font-weight: 600 !important;
+
+    text-align: left !important;
+
+    transition: all 0.25s ease-in-out !important;
+}
+
+/* Hover */
+
+[data-testid="stSidebar"] .stButton > button:hover {
+
+    background-color: #164E63 !important;
+
+    border-color: #38BDF8 !important;
+
+    color: #FFFFFF !important;
+
+    transform: translateX(4px);
+
+    box-shadow: 0 4px 12px rgba(56,189,248,0.20);
+}
+
+/* Click */
+
+[data-testid="stSidebar"] .stButton > button:active {
+
+    background-color: #0E7490 !important;
+
+    transform: translateX(2px);
+}
+
+/* Hide default Streamlit multipage navigation */
+
+[data-testid="stSidebarNav"] {
+    display: none !important;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 # ==========================================
-# SIDEBAR
+# SIDEBAR NAVIGATION
 # ==========================================
 
 with st.sidebar:
@@ -112,11 +222,29 @@ with st.sidebar:
 
     st.markdown("### Navigation")
 
-    st.markdown("""
-    - 🏠 Project Overview
-    - 📊 Training Results
-    - 🔬 MRI Prediction
-    """)
+    # Project Overview
+    if st.button(
+        "🏠  Project Overview",
+        key="nav_overview",
+        use_container_width=True
+    ):
+        st.switch_page("app.py")
+
+    # Training Results
+    if st.button(
+        "📊  Training Results",
+        key="nav_training",
+        use_container_width=True
+    ):
+        st.switch_page("pages/training_result.py")
+
+    # MRI Prediction
+    if st.button(
+        "🔬  MRI Prediction",
+        key="nav_prediction",
+        use_container_width=True
+    ):
+        st.switch_page("pages/mri_prediction.py")
 
     st.divider()
 
