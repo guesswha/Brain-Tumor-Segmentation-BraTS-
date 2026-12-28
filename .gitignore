@@ -3,7 +3,6 @@
 dataset/
 data/
 processed_dataset/
-unet 2d/
 
 # Ignore large medical imaging files
 *.nii
