@@ -1,4 +1,4 @@
-
+import textwrap
 import streamlit as st
 
 # ==========================================
@@ -16,50 +16,85 @@ st.set_page_config(
 # CUSTOM CSS
 # ==========================================
 
+# ==========================================
+# CUSTOM CSS
+# ==========================================
+
 st.markdown("""
 <style>
-    .stApp {
-        background-color: #0B1120;
-        color: #E2E8F0;
-    }
 
-    [data-testid="stSidebar"] {
-        background-color: #111827;
-    }
+/* Main background */
+.stApp {
+    background-color: #0B1120;
+    color: #E2E8F0;
+}
 
-    .hero {
-        padding: 30px;
-        border-radius: 16px;
-        background: linear-gradient(
-            120deg,
-            #172554,
-            #164E63
-        );
-        margin-bottom: 25px;
-    }
+/* General text */
+.stApp p,
+.stApp li,
+.stApp label {
+    color: #CBD5E1;
+}
 
-    .hero h1 {
-        color: white;
-        font-size: 36px;
-    }
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: #111827;
+}
 
-    .hero p {
-        color: #CBD5E1;
-        font-size: 17px;
-    }
+[data-testid="stSidebar"] * {
+    color: #E2E8F0 !important;
+}
 
-    .metric-card {
-        background-color: #172033;
-        padding: 20px;
-        border-radius: 12px;
-        border: 1px solid #263449;
-    }
+/* Sidebar caption */
+[data-testid="stSidebar"] .stCaption {
+    color: #94A3B8 !important;
+}
 
-    .section-title {
-        color: #38BDF8;
-        font-size: 23px;
-        font-weight: 700;
-    }
+/* HERO */
+.hero {
+    padding: 32px;
+    border-radius: 16px;
+    background: linear-gradient(
+        120deg,
+        #172554,
+        #164E63
+    );
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: #FFFFFF;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.hero p {
+    color: #E2E8F0;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Section titles */
+.section-title {
+    color: #38BDF8 !important;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+/* Metric values */
+[data-testid="stMetricValue"] {
+    color: #38BDF8 !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #CBD5E1 !important;
+}
+
+/* Divider */
+hr {
+    border-color: #334155;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -92,9 +127,8 @@ with st.sidebar:
 # HERO SECTION
 # ==========================================
 
-st.markdown("""
+hero_html = """
 <div class="hero">
-
     <h1>Brain Tumor Segmentation</h1>
 
     <p>
@@ -107,9 +141,10 @@ st.markdown("""
         Framework: PyTorch |
         Interface: Streamlit
     </p>
-
 </div>
-""", unsafe_allow_html=True)
+"""
+
+st.html(hero_html)
 
 # ==========================================
 # PROJECT OVERVIEW
@@ -161,6 +196,10 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+# ==========================================
+# METHODOLOGY CARDS
+# ==========================================
+
 steps = [
     ("01", "MRI Dataset",
      "T1, T1Gd, T2 and FLAIR"),
@@ -189,27 +228,16 @@ for i in range(0, 6, 3):
 
         number, title, description = steps[i + j]
 
+        card_html = f"""
+        <div class="metric-card">
+            <h2>{number}</h2>
+            <h4>{title}</h4>
+            <p>{description}</p>
+        </div>
+        """
+
         with col:
-
-            st.markdown(
-                f"""
-                <div class="metric-card"
-                     style="margin-bottom:15px;">
-
-                    <h2 style="color:#38BDF8">
-                        {number}
-                    </h2>
-
-                    <h4>{title}</h4>
-
-                    <p style="color:#94A3B8">
-                        {description}
-                    </p>
-
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
+            st.html(card_html)
 
 # ==========================================
 # MODEL INFORMATION
