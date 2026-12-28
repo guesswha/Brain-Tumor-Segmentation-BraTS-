@@ -210,6 +210,170 @@ h1, h2, h3 {
 </style>
 """, unsafe_allow_html=True)
 
+st.markdown("""<style>
+
+/* =========================================================
+   HIGH-CONTRAST ACCESSIBILITY OVERRIDES
+   ========================================================= */
+:root {
+    --app-bg: #0B1120;
+    --panel-bg: #111C2E;
+    --text-main: #F8FAFC;
+    --text-muted: #D5E1F0;
+    --accent: #67E8F9;
+    --button-bg: #174A7E;
+    --button-hover: #00A6C7;
+    --button-text-hover: #031522;
+}
+
+/* Main text */
+.stApp, .stApp p, .stApp li, .stApp label,
+.stApp [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stMarkdownContainer"] p,
+.stApp [data-testid="stMarkdownContainer"] li,
+.stApp [data-testid="stCaptionContainer"],
+.stApp .stCaption,
+.stApp small {
+    color: var(--text-main) !important;
+}
+
+/* Secondary text remains muted but readable */
+.stApp [data-testid="stCaptionContainer"],
+.stApp .stCaption,
+.stApp small,
+.stApp [data-testid="stWidgetLabel"] {
+    color: var(--text-muted) !important;
+}
+
+.stApp h1, .stApp h2, .stApp h3, .stApp h4,
+.stApp h5, .stApp h6 {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.stApp a {
+    color: #7DD3FC !important;
+    text-decoration: underline;
+}
+
+/* Sidebar text */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
+    color: #F8FAFC !important;
+}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #D5E1F0 !important;
+}
+
+/* Buttons: strong contrast in normal, hover, focus and active states */
+.stApp .stButton > button,
+.stApp .stDownloadButton > button,
+.stApp button[kind="primary"],
+.stApp button[kind="secondary"] {
+    background: #174A7E !important;
+    color: #FFFFFF !important;
+    border: 2px solid #67E8F9 !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    transition: background-color .18s ease, color .18s ease,
+                border-color .18s ease, transform .18s ease,
+                box-shadow .18s ease !important;
+}
+
+.stApp .stButton > button *,
+.stApp .stDownloadButton > button *,
+.stApp button[kind="primary"] *,
+.stApp button[kind="secondary"] * {
+    color: inherit !important;
+}
+
+.stApp .stButton > button:hover,
+.stApp .stDownloadButton > button:hover,
+.stApp button[kind="primary"]:hover,
+.stApp button[kind="secondary"]:hover {
+    background: #00A6C7 !important;
+    color: #031522 !important;
+    border: 2px solid #FFFFFF !important;
+    box-shadow: 0 0 0 2px rgba(103,232,249,.28),
+                0 6px 18px rgba(0,166,199,.35) !important;
+    transform: translateY(-2px);
+}
+
+.stApp .stButton > button:hover *,
+.stApp .stDownloadButton > button:hover *,
+.stApp button[kind="primary"]:hover *,
+.stApp button[kind="secondary"]:hover * {
+    color: #031522 !important;
+}
+
+.stApp .stButton > button:active,
+.stApp .stDownloadButton > button:active,
+.stApp button[kind="primary"]:active,
+.stApp button[kind="secondary"]:active {
+    background: #075985 !important;
+    color: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+    transform: translateY(0);
+}
+
+.stApp .stButton > button:focus-visible,
+.stApp .stDownloadButton > button:focus-visible {
+    outline: 3px solid #FDE047 !important;
+    outline-offset: 3px !important;
+}
+
+.stApp .stButton > button:disabled,
+.stApp .stDownloadButton > button:disabled {
+    background: #334155 !important;
+    color: #E2E8F0 !important;
+    border-color: #64748B !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Sidebar navigation buttons use the same contrast standard */
+[data-testid="stSidebar"] .stButton > button {
+    background: #172D49 !important;
+    color: #FFFFFF !important;
+    border: 2px solid #527A9F !important;
+}
+[data-testid="stSidebar"] .stButton > button:hover {
+    background: #00A6C7 !important;
+    color: #031522 !important;
+    border-color: #FFFFFF !important;
+}
+[data-testid="stSidebar"] .stButton > button:hover * {
+    color: #031522 !important;
+}
+
+/* Inputs, select boxes and uploader surfaces */
+.stApp input, .stApp textarea,
+.stApp [data-baseweb="select"] > div,
+.stApp [data-testid="stFileUploader"] section {
+    color: #FFFFFF !important;
+    border-color: #64748B !important;
+}
+.stApp input::placeholder,
+.stApp textarea::placeholder {
+    color: #CBD5E1 !important;
+    opacity: 1 !important;
+}
+
+/* Metrics and informational surfaces */
+[data-testid="stMetricLabel"] { color: #D5E1F0 !important; }
+[data-testid="stMetricValue"] { color: #67E8F9 !important; }
+[data-testid="stAlert"] p { color: #F8FAFC !important; }
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary p { color: #F8FAFC !important; }
+
+</style>""", unsafe_allow_html=True)
+
+
 # ==========================================
 # SIDEBAR NAVIGATION
 # ==========================================

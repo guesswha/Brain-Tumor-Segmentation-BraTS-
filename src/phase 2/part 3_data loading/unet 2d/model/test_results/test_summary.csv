@@ -1,0 +1,2 @@
+evaluated_patients,mean_dice_3d,std_dice_3d,median_dice_3d,min_dice_3d,max_dice_3d,mean_hd95_mm,median_hd95_mm,hd95_valid_patients,hd95_undefined_patients,threshold,slice_axis,evaluation_level,elapsed_seconds
+151,0.8736320888596124,0.11830787155752748,0.9171346103406682,0.4299069083838324,0.9742686107980911,12.932874099236825,4.123105625617661,151,0,0.5,2,3D patient-level,740.1384489536285

@@ -1,0 +1,770 @@
+{
+    "schema_version": 1,
+    "description": "Patient-level partition of the original Holdout Test Set. Quantitative group is reserved for formal metrics; demo group is reserved for Streamlit demonstration.",
+    "random_seed": 42,
+    "quantitative_ratio": 0.8,
+    "streamlit_demo_ratio": 0.2,
+    "original_test_patient_count": 189,
+    "quantitative_test_patient_count": 151,
+    "streamlit_demo_patient_count": 38,
+    "quantitative_test": [
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00160"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01293"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00646"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01514"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00775"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01648"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01204"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01622"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01636"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00651"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00207"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00774"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00715"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00795"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00734"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00451"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00283"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00269"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00194"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01643"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01663"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01181"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01565"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01555"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00199"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01660"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00403"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01666"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00165"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00778"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01362"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01344"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01625"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01237"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01438"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00789"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01275"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01416"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00296"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00201"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01571"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00504"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01455"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01598"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00206"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01355"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00124"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01450"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00019"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01441"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01045"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00658"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01060"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01509"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00032"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01629"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01027"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00063"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00009"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00412"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00185"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00466"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01159"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01156"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00727"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00703"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00668"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00359"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01340"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00271"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01180"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00328"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01496"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01017"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00292"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01564"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01335"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00444"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00724"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01635"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01080"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00478"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00321"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00610"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01281"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00347"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00059"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00134"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01577"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01475"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01143"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01426"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00787"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00191"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00184"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01546"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01120"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00230"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00020"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01655"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00485"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01588"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01619"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00631"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00611"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00579"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00263"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01459"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01008"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01374"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01174"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00470"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00247"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00401"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00320"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00131"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00694"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01640"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00464"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01197"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00456"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00583"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00613"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00561"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01502"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00314"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00661"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00099"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01656"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01313"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00807"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00606"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01646"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01191"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01532"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01062"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00620"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00816"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01651"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01157"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01092"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01615"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01016"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00095"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00628"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01345"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00663"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00780"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01306"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01112"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01356"
+        }
+    ],
+    "streamlit_demo": [
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01389"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00479"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01054"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00098"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00233"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_00638"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01163"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00156"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00084"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01556"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01659"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00002"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01105"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01515"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01226"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_00679"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01506"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01645"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00077"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_00524"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01233"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01079"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01282"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00305"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00371"
+        },
+        {
+            "part": "part_3",
+            "patient_id": "BraTS2021_01520"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01661"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01194"
+        },
+        {
+            "part": "part_4",
+            "patient_id": "BraTS2021_01193"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_01108"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01411"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01647"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01151"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01280"
+        },
+        {
+            "part": "part_2",
+            "patient_id": "BraTS2021_01499"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_00251"
+        },
+        {
+            "part": "part_1",
+            "patient_id": "BraTS2021_01519"
+        },
+        {
+            "part": "part_5",
+            "patient_id": "BraTS2021_00364"
+        }
+    ]
+}
