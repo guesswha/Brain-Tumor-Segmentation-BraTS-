@@ -575,7 +575,6 @@ def load_checkpoint(path, model, optimizer, scaler, device):
     patience_count = int(ckpt.get("epochs_without_improvement", 0))
     return completed, best, patience_count, ckpt
 
-
 # ============================================================
 # 11. BUILD DATALOADERS
 # ============================================================
