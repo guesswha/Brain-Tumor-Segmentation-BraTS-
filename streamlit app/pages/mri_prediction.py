@@ -338,13 +338,60 @@ st.markdown("""<style>
     color: #031522 !important;
 }
 
-/* Inputs, select boxes and uploader surfaces */
-.stApp input, .stApp textarea,
-.stApp [data-baseweb="select"] > div,
+
+/* =========================================
+   CUSTOM UPLOAD - HIGH CONTRAST
+========================================= */
+
+/* Upload area */
 .stApp [data-testid="stFileUploader"] section {
-    color: #FFFFFF !important;
-    border-color: #64748B !important;
+    background-color: #1B3555 !important;
+    border: 1.5px solid #67E8F9 !important;
+    border-radius: 12px !important;
 }
+
+/* All text inside upload area */
+.stApp [data-testid="stFileUploader"] section,
+.stApp [data-testid="stFileUploader"] section p,
+.stApp [data-testid="stFileUploader"] section span,
+.stApp [data-testid="stFileUploader"] section small,
+.stApp [data-testid="stFileUploader"] section div {
+    color: #F8FAFC !important;
+    -webkit-text-fill-color: #F8FAFC !important;
+}
+
+/* Upload icon */
+.stApp [data-testid="stFileUploader"] section svg {
+    fill: #BAE6FD !important;
+    color: #BAE6FD !important;
+}
+
+/* Browse files button */
+.stApp [data-testid="stFileUploader"] button {
+    background-color: #075985 !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #67E8F9 !important;
+    font-weight: 700 !important;
+}
+
+/* Browse files button hover */
+.stApp [data-testid="stFileUploader"] button:hover {
+    background-color: #67E8F9 !important;
+    color: #082F49 !important;
+    border-color: #FFFFFF !important;
+}
+
+/* Drag and drop hover */
+.stApp [data-testid="stFileUploader"] section:hover {
+    background-color: #23466D !important;
+    border-color: #FFFFFF !important;
+}
+
+/* Uploaded file name */
+.stApp [data-testid="stFileUploader"] [data-testid="stFileUploaderFileName"] {
+    color: #FFFFFF !important;
+}
+
 .stApp input::placeholder,
 .stApp textarea::placeholder {
     color: #CBD5E1 !important;
