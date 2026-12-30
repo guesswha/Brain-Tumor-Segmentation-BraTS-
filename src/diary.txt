@@ -1,6 +1,9 @@
 *phase 1: 12/2026
-
 check dataset ✓
 *phase 2: 12/2026
 split dataset ✓
-intensity normalization
+intensity normalization ✓
+data loading ✓
+training model ✓
+building streamlit ✓
+*phase 3: 12/2026 - 1/2027
